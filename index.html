@@ -80,11 +80,11 @@ dialog::backdrop{background:#0009}dialog h2{margin:0 0 8px;font-size:24px;font-w
 <button id="hint">ใบ้</button><button id="check">เช็กทาง</button><button id="reset">เริ่มใหม่</button></div>
 <p id="msg" role="status"></p>
 </main>
-<dialog id="levels" aria-labelledby="lt"><h2 id="lt"></h2><p>พื้นเข้มคือผ่านแล้ว จุดคือเล่นค้างไว้ แตะเพื่อเล่นต่อหรือเล่นซ้ำ</p><div id="grid"></div><button class="ok" id="lc">ปิด</button></dialog>
+<dialog id="levels" aria-labelledby="lt"><h2 id="lt"></h2><p>พื้นเข้มคือผ่านแล้ว จุดคือเล่นค้างไว้ แตะเพื่อเปิดกระดานเดิม</p><div id="grid"></div><button class="ok" id="lc">ปิด</button></dialog>
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">วิธีเล่น</h2>
 <p>ลากชิ้นลูกบอลลงกระดานให้เต็มทั้ง 60 หลุม ใช้ทุกชิ้น ชิ้นละครั้งเดียว ชิ้นที่มีจุดตรงกลางเป็นตัวตั้งต้นของโจทย์ ขยับไม่ได้</p>
 <p>แตะชิ้นเพื่อเลือก แตะซ้ำเพื่อหมุน กด “พลิก” เพื่อกลับด้าน แตะชิ้นบนกระดานเพื่อเก็บคืน</p>
-<p>เกมจำกระดานที่ค้างไว้ของทุกโจทย์ แตะเลขโจทย์เพื่อเลือกโจทย์อื่นหรือกลับไปเล่นซ้ำ</p>
+<p>เกมจำกระดานของทุกโจทย์ แตะเลขโจทย์เพื่อเลือกโจทย์อื่น ข้อที่ผ่านแล้วกด “เล่นอีกครั้ง” เพื่อเล่นซ้ำ</p>
 <p>“เช็กทาง” บอกว่าที่วางไว้ยังไปถึงคำตอบได้ไหม ส่วน “ใบ้” จะวางให้หนึ่งชิ้น หรือเก็บชิ้นที่ขวางทางออก</p>
 <p>คีย์บอร์ด: ลูกศรเลื่อนชิ้น, R หมุน, F พลิก, Enter วาง, Z ย้อนกลับ</p>
 <button class="ok" id="hc">เข้าใจแล้ว</button></dialog>
@@ -133,8 +133,8 @@ const matches=k=>{const a=[],ps=[...k.keys()].filter(p=>k[p]>=0);for(let s=0;s<S
 let st={m:0,n:0,pos:[],ori:[],sec:0,won:false,helped:false,best:{},snd:true,saves:{},last:{}};
 let fix=[],sel=-1,undo=[],ghost=null,drag=null,ways=0;
 const LS='termhaitem1';
-// unfinished boards are kept per level; a finished one opens fresh so it can be played again
-function keepBoard(){const i=id();if(st.won||st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped};st.last[st.m]=st.n}
+// every touched board is kept per level, finished ones too; replaying one starts it fresh
+function keepBoard(){const i=id();if(st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped,won:st.won};st.last[st.m]=st.n}
 const save=()=>{keepBoard();try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 const cells=(o,r,c)=>O[o].c.map(([a,b])=>[a+r,b+c]);
 const un=k=>[k/60|0,(k%60)/10|0,k%10];
@@ -175,7 +175,7 @@ function render(){
 function endDrag(){const d=drag;drag=null;ghost=null;$('drag')?.remove();if(d&&d.from>=0)st.ori[d.p]=un(d.from)[0]}
 function load(m,n,how){endDrag();st.m=m;st.n=n;fix=level(m,n);ways=matches(fix).length;undo=[];sel=-1;ghost=null;drag=null;
  const old=how?null:st.saves[MODES[m][0]+n];
- if(old&&good({...old,m,n,won:false})){Object.assign(st,{pos:[...old.pos],ori:old.pos.map((k,p)=>k>=0?un(k)[0]:old.ori[p]),sec:old.sec|0,won:false,helped:!!old.helped});say('เล่นต่อจากที่ค้างไว้')}
+ if(old&&good({...old,m,n})){Object.assign(st,{pos:[...old.pos],ori:old.pos.map((k,p)=>k>=0?un(k)[0]:old.ori[p]),sec:old.sec|0,won:!!old.won,helped:!!old.helped});say(old.won?'':'เล่นต่อจากที่ค้างไว้')}
  else if(how!='keep'){st.pos=[...fix];const r=rng(m*31+n+5);st.ori=fix.map((k,p)=>{const os=[...O.keys()].filter(i=>O[i].p==p);return k>=0?un(k)[0]:os[r()*os.length|0]});st.sec=0;st.won=false;st.helped=false;say('ลากชิ้นลงกระดานได้เลย แตะซ้ำเพื่อหมุน')}
  render()}
 
@@ -237,11 +237,11 @@ $('hint').onclick=()=>{endDrag();st.helped=true;const a=matches(st.pos);
  const p=pl.find(p=>KEY[bs*12+p]!=st.pos[p]);lift(p);say(`ชิ้นสี${NAME[p]}ขวางทางอยู่ เลยเก็บคืนให้`)};
 $('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;if(m!=st.m||st.won)openMode(m)};
 function openMode(m){const M=MODES[m],l=st.last[m],un=n=>st.best[M[0]+n]==null;
- if(l>=0&&l<M[3]&&(st.saves[M[0]+l]||un(l)))return load(m,l);
+ if(l>=0&&l<M[3]&&(st.saves[M[0]+l]&&!st.saves[M[0]+l].won||un(l)))return load(m,l);
  let n=0;while(n<M[3]&&!un(n))n++;load(m,n<M[3]?n:l>=0&&l<M[3]?l:0)}
 $('info').onclick=()=>{endDrag();render();const M=MODES[st.m];$('lt').textContent='เลือกโจทย์ระดับ'+M[1];
- $('grid').innerHTML=Array.from({length:M[3]},(_,n)=>{const d=st.best[M[0]+n]!=null,k=st.saves[M[0]+n];return`<button data-n="${n}" class="${d?'done ':''}${k?'mid':''}"${n==st.n?' aria-current="true"':''} aria-label="โจทย์ที่ ${n+1}${d?' ผ่านแล้ว':''}${k?' เล่นค้างไว้':''}">${n+1}</button>`}).join('');$('levels').showModal()};
-$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('levels').close();const n=+b.dataset.n;if(n!=st.n)load(st.m,n);else if(st.won)load(st.m,n,'fresh')};
+ $('grid').innerHTML=Array.from({length:M[3]},(_,n)=>{const d=st.best[M[0]+n]!=null,k=st.saves[M[0]+n]&&!st.saves[M[0]+n].won;return`<button data-n="${n}" class="${d?'done ':''}${k?'mid':''}"${n==st.n?' aria-current="true"':''} aria-label="โจทย์ที่ ${n+1}${d?' ผ่านแล้ว':''}${k?' เล่นค้างไว้':''}">${n+1}</button>`}).join('');$('levels').showModal()};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('levels').close();const n=+b.dataset.n;if(n!=st.n)load(st.m,n)};
 $('lc').onclick=()=>$('levels').close();
 const step=d=>load(st.m,(st.n+d+MODES[st.m][3])%MODES[st.m][3]);
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -260,6 +260,10 @@ const start=d=>{let v=d&&d.pos?d:null;if(!v)try{v=JSON.parse(localStorage.getIte
  if(v&&typeof v.best=='object'&&v.best)st.best=v.best;const ob=o=>o&&typeof o=='object'&&!Array.isArray(o)?o:{};st.saves=ob(v?.saves);st.last=ob(v?.last);
  if(v&&typeof v.snd=='boolean')st.snd=v.snd;
  if(good(v)){st={...st,...v,best:st.best,saves:st.saves,last:st.last,sec:v.sec|0};st.pos.forEach((k,p)=>{if(k>=0)st.ori[p]=un(k)[0]});load(st.m,st.n,'keep')}else MODES[v?.m]&&v.n>=0&&v.n<MODES[v.m][3]&&Number.isInteger(v.n)?load(v.m,v.n):load(0,0);snd()};
+// another open tab saved: take its other levels so the tabs don't erase each other
+addEventListener('storage',e=>{if(e.key!=LS||!e.newValue)return;try{const v=JSON.parse(e.newValue),i=id(),mine=st.saves[i];
+ for(const[k,b]of Object.entries(v.best||{})){const a=st.best[k];if(a==null||a<0||b>=0&&b<a)st.best[k]=b}
+ if(v.saves){st.saves={...v.saves};if(mine)st.saves[i]=mine;else delete st.saves[i]}}catch(_){}});
 start();
 }
 </script></body></html>

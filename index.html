@@ -86,6 +86,7 @@ dialog::backdrop{background:#0009}dialog h2{margin:0 0 8px;font-size:24px;font-w
 <p>แตะชิ้นเพื่อเลือก แตะซ้ำเพื่อหมุน กด “พลิก” เพื่อกลับด้าน แตะชิ้นบนกระดานเพื่อเก็บคืน</p>
 <p>เกมจำกระดานของทุกโจทย์ แตะเลขโจทย์เพื่อเลือกโจทย์อื่น ข้อที่ผ่านแล้วกด “เล่นอีกครั้ง” เพื่อเล่นซ้ำ</p>
 <p>“เช็กทาง” บอกว่าที่วางไว้ยังไปถึงคำตอบได้ไหม ส่วน “ใบ้” จะวางให้หนึ่งชิ้น หรือเก็บชิ้นที่ขวางทางออก</p>
+<p>ใบ้มีจำกัดต่อโจทย์ ตัวเลขบนปุ่มคือจำนวนที่เหลือ กด “เริ่มใหม่” แล้วไม่ได้ใบ้คืน แต่จะได้ครบเมื่อผ่านแล้วกด “เล่นอีกครั้ง”</p>
 <p>คีย์บอร์ด: ลูกศรเลื่อนชิ้น, R หมุน, F พลิก, Enter วาง, Z ย้อนกลับ</p>
 <button class="ok" id="hc">เข้าใจแล้ว</button></dialog>
 <script>
@@ -116,6 +117,7 @@ const KEY=new Uint16Array(SOL.length*4);
 const S=KEY.length/12;
 
 const MODES=[['box','จากกล่องจริง',8,1],['easy','ง่าย',4,60],['mid','กลาง',6,60],['hard','ยาก',8,60],['pro','เซียน',10,60],['empty','กระดานเปล่า',12,1]];
+const LIM=[3,1,2,3,3,4]; // hints per puzzle, same order as MODES
 const PHOTO=[[10,'00 10 11 20 30'],[5,'01 02 03 12 22'],[3,'21 31 40 41 50'],[11,'32 33 42 51 52']];
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function level(m,n){return LV[m][n]} // -> placement key per piece, or -1
@@ -130,11 +132,11 @@ const LV=MODES.map((M,m)=>{const l=Array.from({length:M[3]},(_,n)=>make(m,n)),al
  return l.map((f,n)=>{if(seen.has(''+f)){let t=1;do f=make(m,n,t++);while(all.has(''+f));all.add(''+f)}seen.add(''+f);return f})});
 const matches=k=>{const a=[],ps=[...k.keys()].filter(p=>k[p]>=0);for(let s=0;s<S;s++)if(ps.every(p=>KEY[s*12+p]==k[p]))a.push(s);return a};
 
-let st={m:0,n:0,pos:[],ori:[],sec:0,won:false,helped:false,best:{},snd:true,saves:{},last:{}};
+let st={m:0,n:0,pos:[],ori:[],sec:0,won:false,helped:false,used:0,best:{},snd:true,saves:{},last:{}};
 let fix=[],sel=-1,undo=[],ghost=null,drag=null,ways=0;
 const LS='termhaitem1';
 // every touched board is kept per level, finished ones too; replaying one starts it fresh
-function keepBoard(){const i=id();if(st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped,won:st.won};st.last[st.m]=st.n}
+function keepBoard(){const i=id();if(!st.used&&st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped,used:st.used,won:st.won};st.last[st.m]=st.n}
 const save=()=>{keepBoard();try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 const cells=(o,r,c)=>O[o].c.map(([a,b])=>[a+r,b+c]);
 const un=k=>[k/60|0,(k%60)/10|0,k%10];
@@ -168,15 +170,16 @@ function render(){
  const M=MODES[st.m],b=st.best[id()],done=Object.keys(st.best).filter(k=>k.replace(/\d+$/,'')==M[0]).length;
  $('info').innerHTML=(M[3]>1?`โจทย์ที่ ${st.n+1} จาก ${M[3]} ▾`:M[1])+`<small>${st.won?'':`เหลือวาง ${st.pos.filter(k=>k<0).length} ชิ้น · `}คำตอบ ${ways.toLocaleString()} แบบ${b>=0?' · ดีที่สุด '+fmt(b):b!=null?' · เคยผ่านแล้ว':M[3]>1&&done?` · ผ่านแล้ว ${done}`:''}</small>`;
  $('info').disabled=M[3]<2;$('prev').style.visibility=$('next').style.visibility=M[3]>1?'':'hidden';
- $('rot').disabled=$('flip').disabled=sel<0;$('undo').disabled=!undo.length||st.won;$('hint').disabled=$('check').disabled=st.won;
+ $('rot').disabled=$('flip').disabled=sel<0;$('undo').disabled=!undo.length||st.won;const left=Math.max(0,LIM[st.m]-st.used);$('hint').textContent=left?`ใบ้ (${left})`:'ใบ้หมดแล้ว';$('hint').disabled=st.won||!left;$('check').disabled=st.won;
  $('win').hidden=!st.won;$('tools').hidden=st.won;$('time').textContent=fmt(st.sec);
  $('again').hidden=MODES[st.m][0]=='empty';if(st.won)$('wt').textContent=`ใช้เวลา ${fmt(st.sec)}`+(st.helped?' (มีใบ้)':'');
  ghostDraw();save()}
 function endDrag(){const d=drag;drag=null;ghost=null;$('drag')?.remove();if(d&&d.from>=0)st.ori[d.p]=un(d.from)[0]}
-function load(m,n,how){endDrag();st.m=m;st.n=n;fix=level(m,n);ways=matches(fix).length;undo=[];sel=-1;ghost=null;drag=null;
+function load(m,n,how){endDrag();const spent=how=='fresh'&&!st.won?st.used:0; // restarting gives no hints back, playing again after a win does
+ st.m=m;st.n=n;fix=level(m,n);ways=matches(fix).length;undo=[];sel=-1;ghost=null;drag=null;
  const old=how?null:st.saves[MODES[m][0]+n];
- if(old&&good({...old,m,n})){Object.assign(st,{pos:[...old.pos],ori:old.pos.map((k,p)=>k>=0?un(k)[0]:old.ori[p]),sec:old.sec|0,won:!!old.won,helped:!!old.helped});say(old.won?'':'เล่นต่อจากที่ค้างไว้')}
- else if(how!='keep'){st.pos=[...fix];const r=rng(m*31+n+5);st.ori=fix.map((k,p)=>{const os=[...O.keys()].filter(i=>O[i].p==p);return k>=0?un(k)[0]:os[r()*os.length|0]});st.sec=0;st.won=false;st.helped=false;say('ลากชิ้นลงกระดานได้เลย แตะซ้ำเพื่อหมุน')}
+ if(old&&good({...old,m,n})){Object.assign(st,{pos:[...old.pos],ori:old.pos.map((k,p)=>k>=0?un(k)[0]:old.ori[p]),sec:old.sec|0,won:!!old.won,helped:!!old.helped,used:Math.max(0,old.used|0)});say(old.won?'':'เล่นต่อจากที่ค้างไว้')}
+ else if(how!='keep'){st.pos=[...fix];const r=rng(m*31+n+5);st.ori=fix.map((k,p)=>{const os=[...O.keys()].filter(i=>O[i].p==p);return k>=0?un(k)[0]:os[r()*os.length|0]});st.sec=0;st.won=false;st.used=spent;st.helped=spent>0;say('ลากชิ้นลงกระดานได้เลย แตะซ้ำเพื่อหมุน')}
  render()}
 
 let ac;function click(f=420,t=0){if(!st.snd)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,q);g.gain.exponentialRampToValueAtTime(.001,q+.12);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+.13)}catch(e){}}
@@ -229,7 +232,7 @@ $('rot').onclick=()=>turn('rot');$('flip').onclick=()=>turn('flip');
 $('undo').onclick=()=>{endDrag();if(!undo.length||st.won)return render();[st.pos,st.ori]=undo.pop();sel=-1;ghost=null;say('');render()};
 $('reset').onclick=$('replay').onclick=()=>load(st.m,st.n,'fresh');
 $('check').onclick=()=>say(matches(st.pos).length?'ยังไปต่อได้ มาถูกทางแล้ว':'ทางนี้ตันแล้ว ต้องขยับบางชิ้นออก');
-$('hint').onclick=()=>{endDrag();st.helped=true;const a=matches(st.pos);
+$('hint').onclick=()=>{endDrag();if(st.won||st.used>=LIM[st.m])return render();st.helped=true;st.used++;const a=matches(st.pos);
  if(a.length){const s=a[Math.random()*a.length|0],p=[...st.pos.keys()].filter(p=>st.pos[p]<0).sort((x,y)=>KEY[s*12+x]%10-KEY[s*12+y]%10)[0],[o,r,c]=un(KEY[s*12+p]);
   push();const u=undo.pop();st.ori[p]=o;put(p,r,c);undo[undo.length-1]=u;if(!st.won)say(`วางชิ้นสี${NAME[p]}ให้แล้ว`);return}
  let bs=0,bn=-1;const pl=[...st.pos.keys()].filter(p=>st.pos[p]>=0);
@@ -259,7 +262,7 @@ function good(v){try{if(!(MODES[v.m]&&Number.isInteger(v.n)&&v.n>=0&&v.n<MODES[v
 const start=d=>{let v=d&&d.pos?d:null;if(!v)try{v=JSON.parse(localStorage.getItem(LS))}catch(e){}
  if(v&&typeof v.best=='object'&&v.best)st.best=v.best;const ob=o=>o&&typeof o=='object'&&!Array.isArray(o)?o:{};st.saves=ob(v?.saves);st.last=ob(v?.last);
  if(v&&typeof v.snd=='boolean')st.snd=v.snd;
- if(good(v)){st={...st,...v,best:st.best,saves:st.saves,last:st.last,sec:v.sec|0};st.pos.forEach((k,p)=>{if(k>=0)st.ori[p]=un(k)[0]});load(st.m,st.n,'keep')}else MODES[v?.m]&&v.n>=0&&v.n<MODES[v.m][3]&&Number.isInteger(v.n)?load(v.m,v.n):load(0,0);snd()};
+ if(good(v)){st={...st,...v,best:st.best,saves:st.saves,last:st.last,sec:v.sec|0,used:Math.max(0,v.used|0)};st.pos.forEach((k,p)=>{if(k>=0)st.ori[p]=un(k)[0]});load(st.m,st.n,'keep')}else MODES[v?.m]&&v.n>=0&&v.n<MODES[v.m][3]&&Number.isInteger(v.n)?load(v.m,v.n):load(0,0);snd()};
 // another open tab saved: take its other levels so the tabs don't erase each other
 addEventListener('storage',e=>{if(e.key!=LS||!e.newValue)return;try{const v=JSON.parse(e.newValue),i=id(),mine=st.saves[i];
  for(const[k,b]of Object.entries(v.best||{})){const a=st.best[k];if(a==null||a<0||b>=0&&b<a)st.best[k]=b}

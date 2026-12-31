@@ -12,7 +12,14 @@
 <meta name="apple-mobile-web-app-title" content="เติมให้เต็ม">
 <meta name="theme-color" content="#ffc62e" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#4a3300" media="(prefers-color-scheme: dark)">
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/mitr-thai-400-normal.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+2BC, U+303, U+331, U+E01-E3A, U+E3F-E5B; }
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 400; src: url(fonts/mitr-latin-400-normal.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/mitr-thai-500-normal.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+2BC, U+303, U+331, U+E01-E3A, U+E3F-E5B; }
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 500; src: url(fonts/mitr-latin-500-normal.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/mitr-thai-600-normal.woff2) format("woff2"); unicode-range: U+D, U+20, U+A0, U+2BC, U+303, U+331, U+E01-E3A, U+E3F-E5B; }
+@font-face { font-family: 'Mitr'; font-style: normal; font-display: swap; font-weight: 600; src: url(fonts/mitr-latin-600-normal.woff2) format("woff2"); unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffc62e,#4a3300);--ink:light-dark(#2b1d00,#ffeebf);--case:light-dark(#fff3cd,#6b4d0c);--edge:light-dark(#e09f00,#2e2000);--card:light-dark(#ffffff,#e9e6df);--btn:light-dark(#2b1d00,#ffd561);--btnink:light-dark(#fff6da,#2b1d00)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -55,6 +62,9 @@ button:focus-visible{outline:3px solid #1467d8;outline-offset:2px}
 #how{padding:0 14px}.q{display:none}#snd .off,#snd.mute .on{display:none}#snd.mute .off{display:inline}
 dialog{border:0;border-radius:22px;padding:20px;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--case);color:var(--ink);font:inherit}
 dialog::backdrop{background:#0009}dialog h2{margin:0 0 8px;font-size:24px;font-weight:600;line-height:1.3}dialog p{margin:0 0 10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}.row button{min-height:48px;border-radius:14px;background:var(--bg);padding:4px 10px}
+textarea{width:100%;font:16px/1.45 inherit;font-family:inherit;border:2px solid var(--edge);border-radius:12px;padding:10px;background:var(--card);color:#2b1d00;margin:4px 0 8px;resize:vertical;display:block}#bm{min-height:24px;font-weight:500}
+#foot{text-align:center;margin:4px 0 0}#foot button{min-height:44px;padding:0 16px;text-decoration:underline;text-underline-offset:4px}
 .ok{width:100%;min-height:48px;border-radius:14px;background:var(--btn);color:var(--btnink);margin-top:4px}
 @media(max-width:379px){h1{font-size:24px;white-space:nowrap}#top{gap:6px}.w{display:none}.q{display:block;font-size:20px}#how{padding:0}}
 .mv{cursor:grab}
@@ -74,18 +84,27 @@ dialog::backdrop{background:#0009}dialog h2{margin:0 0 8px;font-size:24px;font-w
 <svg id="board" viewBox="-.3 -.3 10.6 6.6" role="img" aria-label="กระดาน 6 แถว 10 ช่อง"></svg>
 <div id="tray" aria-label="ชิ้นที่ยังไม่ได้วาง"></div>
 </div>
-<div id="win" hidden><div><b>เต็มแล้ว!</b><span id="wt"></span></div><span class="two"><button id="replay">เล่นอีกครั้ง</button><button id="again">โจทย์ถัดไป</button></span></div>
+<div id="win" hidden><div><b>เต็มแล้ว!</b><span id="wt"></span></div><span class="two"><button id="share">แชร์ผล</button><button id="replay">เล่นอีกครั้ง</button><button id="again">โจทย์ถัดไป</button></span></div>
 <div id="tools">
 <button class="main" id="rot">หมุน</button><button class="main" id="flip">พลิก</button><button id="undo">ย้อนกลับ</button>
 <button id="hint">ใบ้</button><button id="check">เช็กทาง</button><button id="reset">เริ่มใหม่</button></div>
 <p id="msg" role="status"></p>
+<p id="foot"><button id="bopen">สำรองหรือย้ายเซฟ</button></p>
 </main>
 <dialog id="levels" aria-labelledby="lt"><h2 id="lt"></h2><p>พื้นเข้มคือผ่านแล้ว จุดคือเล่นค้างไว้ แตะเพื่อเปิดกระดานเดิม</p><div id="grid"></div><button class="ok" id="lc">ปิด</button></dialog>
+<dialog id="bk" aria-labelledby="bh"><h2 id="bh">สำรองหรือย้ายเซฟ</h2>
+<p>เก็บรหัสหรือไฟล์ไว้ แล้วนำไปกู้คืนในเครื่องอื่นหรือหลังล้างข้อมูลเบราว์เซอร์</p>
+<div class="row"><button id="bc">คัดลอกรหัสเซฟ</button><button id="bf">บันทึกเป็นไฟล์</button></div>
+<label for="bt">กู้คืนจากรหัส</label><textarea id="bt" rows="3" placeholder="วางรหัสเซฟที่นี่" autocomplete="off" spellcheck="false"></textarea>
+<div class="row"><button id="br">กู้คืน</button><button id="bo">เลือกไฟล์</button></div><input type="file" id="bi" accept=".txt,text/plain" hidden>
+<p id="bm" role="status"></p><p>กู้คืนแล้วรวมกับของที่มีอยู่ ไม่ลบความคืบหน้าในเครื่องนี้</p><button class="ok" id="bx">ปิด</button></dialog>
+<dialog id="sh" aria-labelledby="sl"><h2 id="sl">แชร์ผล</h2><p>คัดลอกข้อความนี้ไปส่งได้เลย</p><textarea id="stx" rows="5" readonly></textarea><button class="ok" id="sx">ปิด</button></dialog>
 <dialog id="help" aria-labelledby="ht"><h2 id="ht">วิธีเล่น</h2>
 <p>ลากชิ้นลูกบอลลงกระดานให้เต็มทั้ง 60 หลุม ใช้ทุกชิ้น ชิ้นละครั้งเดียว ชิ้นที่มีจุดตรงกลางเป็นตัวตั้งต้นของโจทย์ ขยับไม่ได้</p>
 <p>แตะชิ้นเพื่อเลือก แตะซ้ำเพื่อหมุน กด “พลิก” เพื่อกลับด้าน แตะชิ้นบนกระดานเพื่อเก็บคืน</p>
 <p>เกมจำกระดานของทุกโจทย์ แตะเลขโจทย์เพื่อเลือกโจทย์อื่น ข้อที่ผ่านแล้วกด “เล่นอีกครั้ง” เพื่อเล่นซ้ำ</p>
 <p>“เช็กทาง” บอกว่าที่วางไว้ยังไปถึงคำตอบได้ไหม ส่วน “ใบ้” จะวางให้หนึ่งชิ้น หรือเก็บชิ้นที่ขวางทางออก</p>
+<p>“วันนี้” คือโจทย์ประจำวัน ทุกคนได้โจทย์เดียวกันและเปลี่ยนใหม่ทุกเที่ยงคืน ผลที่แชร์คือเวลาที่ทำได้ในรอบแรกของวัน กด “เริ่มใหม่” แล้วเวลาเดินต่อ</p>
 <p>ใบ้มีจำกัดต่อโจทย์ ตัวเลขบนปุ่มคือจำนวนที่เหลือ กด “เริ่มใหม่” แล้วไม่ได้ใบ้คืน แต่จะได้ครบเมื่อผ่านแล้วกด “เล่นอีกครั้ง”</p>
 <p>คีย์บอร์ด: ลูกศรเลื่อนชิ้น, R หมุน, F พลิก, Enter วาง, Z ย้อนกลับ</p>
 <button class="ok" id="hc">เข้าใจแล้ว</button></dialog>
@@ -116,11 +135,16 @@ const KEY=new Uint16Array(SOL.length*4);
  s+=4}}
 const S=KEY.length/12;
 
-const MODES=[['box','จากกล่องจริง',8,1],['easy','ง่าย',4,60],['mid','กลาง',6,60],['hard','ยาก',8,60],['pro','เซียน',10,60],['empty','กระดานเปล่า',12,1]];
-const LIM=[3,1,2,3,3,4]; // hints per puzzle, same order as MODES
+const MODES=[['box','จากกล่องจริง',8,1],['easy','ง่าย',4,60],['mid','กลาง',6,60],['hard','ยาก',8,60],['pro','เซียน',10,60],['empty','กระดานเปล่า',12,1],['daily','วันนี้',7,1]];
+const D=6; // daily puzzle: its number is the day since 1 Jan 2026, so everyone gets the same one on a date
+const today=()=>{const d=new Date();return Math.max(0,Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5))};
+const dayText=(n,o)=>new Date(2026,0,1+n).toLocaleDateString('th-TH',o||{day:'numeric',month:'short'});
+const okN=(m,n)=>Number.isInteger(n)&&n>=0&&n<(m==D?40000:MODES[m][3]);
+const LIM=[3,1,2,3,3,4,2]; // hints per puzzle, same order as MODES
 const PHOTO=[[10,'00 10 11 20 30'],[5,'01 02 03 12 22'],[3,'21 31 40 41 50'],[11,'32 33 42 51 52']];
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function level(m,n){return LV[m][n]} // -> placement key per piece, or -1
+const DAY={};
+function level(m,n){return m==D?DAY[n]||(DAY[n]=make(m,n)):LV[m][n]} // -> placement key per piece, or -1
 function make(m,n,salt=0){
  const f=Array(N).fill(-1),M=MODES[m];
  if(M[0]=='box'){for(const[p,s]of PHOTO){const c=s.split(' ').map(x=>[+x[0],+x[1]]);f[p]=kOf(IDX[norm(c).join(';')],Math.min(...c.map(x=>x[0])),Math.min(...c.map(x=>x[1])))}return f}
@@ -132,11 +156,12 @@ const LV=MODES.map((M,m)=>{const l=Array.from({length:M[3]},(_,n)=>make(m,n)),al
  return l.map((f,n)=>{if(seen.has(''+f)){let t=1;do f=make(m,n,t++);while(all.has(''+f));all.add(''+f)}seen.add(''+f);return f})});
 const matches=k=>{const a=[],ps=[...k.keys()].filter(p=>k[p]>=0);for(let s=0;s<S;s++)if(ps.every(p=>KEY[s*12+p]==k[p]))a.push(s);return a};
 
-let st={m:0,n:0,pos:[],ori:[],sec:0,won:false,helped:false,used:0,best:{},snd:true,saves:{},last:{}};
+const ob=o=>o&&typeof o=='object'&&!Array.isArray(o)?o:{};
+let st={m:0,n:0,pos:[],ori:[],sec:0,won:false,helped:false,used:0,best:{},snd:true,saves:{},last:{},daily:{}};
 let fix=[],sel=-1,undo=[],ghost=null,drag=null,ways=0;
 const LS='termhaitem1';
 // every touched board is kept per level, finished ones too; replaying one starts it fresh
-function keepBoard(){const i=id();if(!st.used&&st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped,used:st.used,won:st.won};st.last[st.m]=st.n}
+function keepBoard(){const i=id();if(!st.used&&!(st.m==D&&st.sec)&&st.pos.every((k,p)=>k==fix[p]))delete st.saves[i];else st.saves[i]={pos:[...st.pos],ori:[...st.ori],sec:st.sec,helped:st.helped,used:st.used,won:st.won};st.last[st.m]=st.n}
 const save=()=>{keepBoard();try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
 const cells=(o,r,c)=>O[o].c.map(([a,b])=>[a+r,b+c]);
 const un=k=>[k/60|0,(k%60)/10|0,k%10];
@@ -154,8 +179,10 @@ holes+='<rect x=".5" y=".5" width="9" height="5" fill="#161718"/>';for(let i=0;i
 $('board').innerHTML=holes+'<g id="gh" opacity=".5"></g><g id="pc"></g>';
 $('tray').innerHTML=NAME.map((n,p)=>`<button data-p="${p}"></button>`).join('');
 const slot=[...$('tray').children];
-$('modes').innerHTML=MODES.map((m,i)=>`<button data-m="${i}">${m[1]}</button>`).join('');
+$('modes').innerHTML=[D,0,1,2,3,4,5].map(i=>`<button data-m="${i}">${MODES[i][1]}</button>`).join('');
 
+// days in a row with the daily finished, counting back from today (or yesterday if today is still open)
+const streak=()=>{let n=today(),c=0;if(!st.daily[n])n--;while(st.daily[n]){c++;n--}return c};
 const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
 const say=t=>$('msg').textContent=t;
 const id=()=>MODES[st.m][0]+st.n;
@@ -166,26 +193,27 @@ function render(){
  slot.forEach((b,p)=>{const o=O[st.ori[p]],out=st.pos[p]>=0||drag&&drag.p==p&&drag.on;b.className=out?'out':'';b.disabled=st.pos[p]>=0;
   b.setAttribute('aria-pressed',sel==p&&!out);b.setAttribute('aria-label','ชิ้นสี'+NAME[p]);
   const v=Math.max(o.w,o.h,4);b.innerHTML=out?'':`<svg viewBox="${(o.w-v)/2} ${(o.h-v)/2} ${v} ${v}">${draw(p,st.ori[p])}</svg>`});
- [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==st.m));
+ [...$('modes').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==st.m));
  const M=MODES[st.m],b=st.best[id()],done=Object.keys(st.best).filter(k=>k.replace(/\d+$/,'')==M[0]).length;
- $('info').innerHTML=(M[3]>1?`โจทย์ที่ ${st.n+1} จาก ${M[3]} ▾`:M[1])+`<small>${st.won?'':`เหลือวาง ${st.pos.filter(k=>k<0).length} ชิ้น · `}คำตอบ ${ways.toLocaleString()} แบบ${b>=0?' · ดีที่สุด '+fmt(b):b!=null?' · เคยผ่านแล้ว':M[3]>1&&done?` · ผ่านแล้ว ${done}`:''}</small>`;
+ $('info').innerHTML=(M[3]>1?`โจทย์ที่ ${st.n+1} จาก ${M[3]} ▾`:st.m==D?(st.n==today()?'โจทย์วันนี้ ':'โจทย์วันที่ ')+dayText(st.n):M[1])+`<small>${st.won?'':`เหลือวาง ${st.pos.filter(k=>k<0).length} ชิ้น · `}คำตอบ ${ways.toLocaleString()} แบบ${st.m==D&&streak()>1?` · ต่อเนื่อง ${streak()} วัน`:b>=0?' · ดีที่สุด '+fmt(b):b!=null?' · เคยผ่านแล้ว':M[3]>1&&done?` · ผ่านแล้ว ${done}`:''}</small>`;
  $('info').disabled=M[3]<2;$('prev').style.visibility=$('next').style.visibility=M[3]>1?'':'hidden';
  $('rot').disabled=$('flip').disabled=sel<0;$('undo').disabled=!undo.length||st.won;const left=Math.max(0,LIM[st.m]-st.used);$('hint').textContent=left?`ใบ้ (${left})`:'ใบ้หมดแล้ว';$('hint').disabled=st.won||!left;$('check').disabled=st.won;
  $('win').hidden=!st.won;$('tools').hidden=st.won;$('time').textContent=fmt(st.sec);
- $('again').hidden=MODES[st.m][0]=='empty';if(st.won)$('wt').textContent=`ใช้เวลา ${fmt(st.sec)}`+(st.helped?' (มีใบ้)':'');
+ $('again').hidden=st.m==5||st.m==D;const dr=st.m==D&&st.daily[st.n];if(st.won)$('wt').textContent=`ใช้เวลา ${fmt(st.sec)}`+(st.helped?' (มีใบ้)':'')+(dr&&dr.s!=st.sec?` · ผลรอบแรก ${fmt(dr.s)}`:'');
  ghostDraw();save()}
 function endDrag(){const d=drag;drag=null;ghost=null;$('drag')?.remove();if(d&&d.from>=0)st.ori[d.p]=un(d.from)[0]}
-function load(m,n,how){endDrag();const spent=how=='fresh'&&!st.won?st.used:0; // restarting gives no hints back, playing again after a win does
+function load(m,n,how){endDrag();const spent=how=='fresh'&&!st.won?st.used:0,clock=how=='fresh'&&!st.won&&m==D?st.sec:0; // restarting gives no hints back, playing again after a win does
  st.m=m;st.n=n;fix=level(m,n);ways=matches(fix).length;undo=[];sel=-1;ghost=null;drag=null;
+ for(const k in st.saves)if(k.startsWith('daily')&&k!='daily'+today()&&k!='daily'+n)delete st.saves[k];
  const old=how?null:st.saves[MODES[m][0]+n];
  if(old&&good({...old,m,n})){Object.assign(st,{pos:[...old.pos],ori:old.pos.map((k,p)=>k>=0?un(k)[0]:old.ori[p]),sec:old.sec|0,won:!!old.won,helped:!!old.helped,used:Math.max(0,old.used|0)});say(old.won?'':'เล่นต่อจากที่ค้างไว้')}
- else if(how!='keep'){st.pos=[...fix];const r=rng(m*31+n+5);st.ori=fix.map((k,p)=>{const os=[...O.keys()].filter(i=>O[i].p==p);return k>=0?un(k)[0]:os[r()*os.length|0]});st.sec=0;st.won=false;st.used=spent;st.helped=spent>0;say('ลากชิ้นลงกระดานได้เลย แตะซ้ำเพื่อหมุน')}
+ else if(how!='keep'){st.pos=[...fix];const r=rng(m*31+n+5);st.ori=fix.map((k,p)=>{const os=[...O.keys()].filter(i=>O[i].p==p);return k>=0?un(k)[0]:os[r()*os.length|0]});st.sec=clock;st.won=false;st.used=spent;st.helped=spent>0;say('ลากชิ้นลงกระดานได้เลย แตะซ้ำเพื่อหมุน')}
  render()}
 
 let ac;function click(f=420,t=0){if(!st.snd)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime+t;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.18,q);g.gain.exponentialRampToValueAtTime(.001,q+.12);o.connect(g).connect(ac.destination);o.start(q);o.stop(q+.13)}catch(e){}}
 const push=()=>undo.push([[...st.pos],[...st.ori]]);
 function put(p,r,c){const k=st.pos[p],o=st.ori[p];if(k==kOf(o,r,c)){sel=-1;ghost=null;render();return}if(k>=0)st.ori[p]=un(k)[0];push();st.ori[p]=o;st.pos[p]=kOf(st.ori[p],r,c);sel=-1;ghost=null;click();say('');
- if(st.pos.every(k=>k>=0)){st.won=true;const b=st.best[id()];if(st.helped){if(b==null)st.best[id()]=-1}else if(b==null||b<0||st.sec<b)st.best[id()]=st.sec;[523,659,784,1047].forEach((f,i)=>click(f,.12+i*.12))}
+ if(st.pos.every(k=>k>=0)){st.won=true;if(st.m==D&&!st.daily[st.n])st.daily[st.n]={s:st.sec,h:st.used};const b=st.best[id()];if(st.helped){if(b==null)st.best[id()]=-1}else if(b==null||b<0||st.sec<b)st.best[id()]=st.sec;[523,659,784,1047].forEach((f,i)=>click(f,.12+i*.12))}
  render()}
 function lift(p){const o=st.ori[p];st.ori[p]=un(st.pos[p])[0];push();st.ori[p]=o;st.pos[p]=-1;sel=p;ghost=null;click(260);say('');render()}
 function turn(w){if(sel<0||st.won)return;st.ori[sel]=O[st.ori[sel]][w];click(600);
@@ -238,8 +266,11 @@ $('hint').onclick=()=>{endDrag();if(st.won||st.used>=LIM[st.m])return render();s
  let bs=0,bn=-1;const pl=[...st.pos.keys()].filter(p=>st.pos[p]>=0);
  for(let s=0;s<S;s++){let n=0;for(const p of pl)if(KEY[s*12+p]==st.pos[p])n++;else if(fix[p]>=0){n=-1;break}if(n>bn){bn=n;bs=s}}
  const p=pl.find(p=>KEY[bs*12+p]!=st.pos[p]);lift(p);say(`ชิ้นสี${NAME[p]}ขวางทางอยู่ เลยเก็บคืนให้`)};
-$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;if(m!=st.m||st.won)openMode(m)};
-function openMode(m){const M=MODES[m],l=st.last[m],un=n=>st.best[M[0]+n]==null;
+$('modes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=+b.dataset.m;if(m!=st.m||st.won||m==D&&st.n!=today())openMode(m)};
+// after midnight a finished or untouched daily gives way to the new one; one in progress stays until 'วันนี้' is tapped
+function newDay(){if(st.m==D&&st.n!=today()&&!drag&&(st.won||!st.saves[id()]))load(D,today())}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)newDay()});
+function openMode(m){if(m==D)return load(D,today());const M=MODES[m],l=st.last[m],un=n=>st.best[M[0]+n]==null;
  if(l>=0&&l<M[3]&&(st.saves[M[0]+l]&&!st.saves[M[0]+l].won||un(l)))return load(m,l);
  let n=0;while(n<M[3]&&!un(n))n++;load(m,n<M[3]?n:l>=0&&l<M[3]?l:0)}
 $('info').onclick=()=>{endDrag();render();const M=MODES[st.m];$('lt').textContent='เลือกโจทย์ระดับ'+M[1];
@@ -253,20 +284,62 @@ const snd=()=>{const t=st.snd?'ปิดเสียง':'เปิดเสี�
 $('how').onclick=()=>{endDrag();render();$('help').showModal()};$('hc').onclick=()=>$('help').close();
 for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target!=d||!e.detail)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
 $('snd').onclick=()=>{st.snd=!st.snd;snd();click();save()};
-setInterval(()=>{if(!st.won&&!document.hidden&&!document.querySelector('dialog[open]')&&st.pos.some((k,p)=>k!=fix[p])){st.sec++;$('time').textContent=fmt(st.sec);save()}},1000);
+setInterval(()=>{if(!st.won&&!document.hidden&&!document.querySelector('dialog[open]')&&(st.pos.some((k,p)=>k!=fix[p])||st.m==D&&st.sec)){st.sec++;$('time').textContent=fmt(st.sec);save()}},1000);
 
 // a save counts only if every piece is legal, matches its level's fixed pieces and overlaps nothing
-function good(v){try{if(!(MODES[v.m]&&Number.isInteger(v.n)&&v.n>=0&&v.n<MODES[v.m][3]&&v.pos.length==N&&v.ori.length==N))return false;
+function good(v){try{if(!(MODES[v.m]&&okN(v.m,v.n)&&v.pos.length==N&&v.ori.length==N))return false;
  const g=new Set();let n=0;level(v.m,v.n).forEach((f,p)=>{if(f>=0&&v.pos[p]!=f||O[v.ori[p]].p!=p)throw 0;const k=v.pos[p];if(k==-1)return;const[o,r,c]=un(k);if(O[o].p!=p||r+O[o].h>6||c+O[o].w>10)throw 0;n++;for(const[a,b]of cells(o,r,c))g.add(a*10+b)});
  return g.size==n*5&&!!v.won==(n==N)}catch(e){return false}}
 const start=d=>{let v=d&&d.pos?d:null;if(!v)try{v=JSON.parse(localStorage.getItem(LS))}catch(e){}
- if(v&&typeof v.best=='object'&&v.best)st.best=v.best;const ob=o=>o&&typeof o=='object'&&!Array.isArray(o)?o:{};st.saves=ob(v?.saves);st.last=ob(v?.last);
+ if(v&&typeof v.best=='object'&&v.best)st.best=v.best;st.saves=ob(v?.saves);st.last=ob(v?.last);st.daily=days(v?.daily);
  if(v&&typeof v.snd=='boolean')st.snd=v.snd;
- if(good(v)){st={...st,...v,best:st.best,saves:st.saves,last:st.last,sec:v.sec|0,used:Math.max(0,v.used|0)};st.pos.forEach((k,p)=>{if(k>=0)st.ori[p]=un(k)[0]});load(st.m,st.n,'keep')}else MODES[v?.m]&&v.n>=0&&v.n<MODES[v.m][3]&&Number.isInteger(v.n)?load(v.m,v.n):load(0,0);snd()};
+ if(good(v)){st={...st,...v,best:st.best,saves:st.saves,last:st.last,daily:st.daily,sec:v.sec|0,used:Math.max(0,v.used|0)};st.pos.forEach((k,p)=>{if(k>=0)st.ori[p]=un(k)[0]});load(st.m,st.n,'keep')}else MODES[v?.m]&&okN(v.m,v.n)?load(v.m,v.n):load(0,0);
+ if(location.hash=='#daily'){load(D,today());try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}else newDay();snd()};
+// ---- share a result
+const SITE='https://69tisumi69.github.io/term-hai-tem/',framed=(()=>{try{return self!==top}catch(e){return true}})();
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+function result(){const M=MODES[st.m],r=st.m==D&&st.daily[st.n]||{s:st.sec,h:st.used},c=streak();
+ return'เติมให้เต็ม '+(st.m==D?'โจทย์วันที่ '+dayText(st.n,{day:'numeric',month:'short',year:'numeric'}):M[3]>1?`ระดับ${M[1]} โจทย์ที่ ${st.n+1}`:M[1])
+ +`\nเวลา ${fmt(r.s)} · `+(r.h?`ใช้ใบ้ ${r.h} ครั้ง`:'ไม่ใช้ใบ้')+(st.m==D&&c>1?` · ต่อเนื่อง ${c} วัน`:'')+'\n'+SITE+(st.m==D?'#daily':'')}
+$('share').onclick=async()=>{const t=result(),b=$('share');
+ if(!framed&&navigator.share)try{await navigator.share({text:t});return}catch(e){if(e.name=='AbortError')return}
+ if(await copy(t)){b.textContent='คัดลอกแล้ว';setTimeout(()=>b.textContent='แชร์ผล',1800)}else{$('stx').value=t;$('sh').showModal();$('stx').select()}};
+$('sx').onclick=()=>$('sh').close();
+// ---- back up and restore: THT1.<base64url of JSON>.<checksum>
+const sum=t=>{let h=5381;for(let i=0;i<t.length;i++)h=h*33+t.charCodeAt(i)>>>0;return h.toString(36)};
+const days=o=>Object.fromEntries(Object.entries(ob(o)).filter(([n,x])=>/^\d{1,5}$/.test(n)&&x&&Number.isInteger(x.s)&&x.s>=0).map(([n,x])=>[n,{s:x.s,h:Number.isInteger(x.h)&&x.h>0?x.h:0}]));
+const lv=k=>{const a=/^([a-z]+)(\d{1,5})$/.exec(k),m=a?MODES.findIndex(M=>M[0]==a[1]):-1;return m>=0&&okN(m,+a[2])?[m,+a[2]]:null};
+function pack(){save();const s={};for(const[k,b]of Object.entries(st.saves))s[k]=[b.pos.map(x=>(x+1).toString(36).padStart(3,'0')).join(''),b.sec|0,b.used|0,b.won?1:0,b.helped?1:0];
+ const c=btoa(JSON.stringify({b:st.best,s,d:st.daily,l:st.last})).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return'THT1.'+c+'.'+sum(c)}
+function unpack(t){const a=/THT1\.([\w-]+)\.([0-9a-z]+)/.exec(t.replace(/\s+/g,''));if(!a||sum(a[1])!=a[2])return null;
+ try{const v=JSON.parse(atob(a[1].replace(/-/g,'+').replace(/_/g,'/'))),best={},saves={};
+  for(const[k,x]of Object.entries(ob(v.b)))if(lv(k)&&Number.isInteger(x)&&x>=-1)best[k]=x;
+  for(const[k,x]of Object.entries(ob(v.s))){const L=lv(k);if(!L||!Array.isArray(x)||typeof x[0]!='string'||x[0].length!=36)continue;
+   const pos=x[0].match(/.{3}/g).map(y=>parseInt(y,36)-1),b={pos,ori:pos.map((q,p)=>q>=0?un(q)[0]:O.findIndex(o=>o.p==p)),sec:Math.max(0,x[1]|0),used:Math.max(0,x[2]|0),won:!!x[3],helped:!!x[4]};
+   if(good({...b,m:L[0],n:L[1]}))saves[k]=b}
+  return{best,saves,daily:days(v.d),last:ob(v.l)}}catch(e){return null}}
+// merge, never overwrite: best times win, and for two boards of one level a finished or fuller one wins
+function restore(t){const v=unpack(t);if(!v){$('bm').textContent='รหัสไม่ถูกต้องหรือไม่ครบ ลองคัดลอกใหม่ทั้งหมด';return}
+ save();let n=0;const full=b=>b?(b.won?100:0)+b.pos.filter(k=>k>=0).length:-1,touched=new Set();
+ for(const[k,b]of Object.entries(v.best)){const a=st.best[k];if(a==null||(a<0?b>=0:b>=0&&b<a)){st.best[k]=b;touched.add(k)}}
+ for(const[k,b]of Object.entries(v.saves))if(full(b)>full(st.saves[k])){st.saves[k]=b;touched.add(k)}
+ for(const k in v.daily)if(!st.daily[k]){st.daily[k]=v.daily[k];touched.add('daily'+k)}
+ for(const k in v.last)if(st.last[k]==null&&MODES[k]&&okN(+k,v.last[k]))st.last[k]=v.last[k];
+ n=touched.size;const c=st.saves[id()];if(c&&touched.has(id())){st.won=false;Object.assign(st,{pos:[...c.pos],ori:[...c.ori],sec:c.sec,used:c.used,won:c.won,helped:c.helped});undo=[];sel=-1;ghost=null}
+ render();$('bt').value='';$('bm').textContent=n?`กู้คืนแล้ว ${n} โจทย์`:'เครื่องนี้มีข้อมูลในรหัสนี้ครบอยู่แล้ว'}
+$('bopen').onclick=()=>{endDrag();render();$('bm').textContent='';$('bk').showModal()};$('bx').onclick=()=>$('bk').close();
+$('bf').hidden=framed; // downloads are blocked inside Claude
+$('bc').onclick=async()=>{const t=pack();if(await copy(t))$('bm').textContent='คัดลอกแล้ว วางเก็บไว้ในโน้ตหรือส่งหาตัวเองได้เลย';else{$('bt').value=t;$('bt').select();$('bm').textContent='คัดลอกรหัสในช่องนี้ไปเก็บไว้'}};
+$('bf').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([pack()],{type:'text/plain'}));a.href=u;a.download='term-hai-tem-save.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),9000);$('bm').textContent='บันทึกไฟล์แล้ว'};
+$('br').onclick=()=>restore($('bt').value);$('bo').onclick=()=>$('bi').click();
+$('bi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)f.size>2e6?restore(''):restore(await f.text())};
+
 // another open tab saved: take its other levels so the tabs don't erase each other
 addEventListener('storage',e=>{if(e.key!=LS||!e.newValue)return;try{const v=JSON.parse(e.newValue),i=id(),mine=st.saves[i];
  for(const[k,b]of Object.entries(v.best||{})){const a=st.best[k];if(a==null||a<0||b>=0&&b<a)st.best[k]=b}
+ if(v.daily)st.daily={...v.daily,...st.daily};
  if(v.saves){st.saves={...v.saves};if(mine)st.saves[i]=mine;else delete st.saves[i]}}catch(_){}});
 start();
 }
-</script></body></html>
+</script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
